@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nikyyy ✨</title>
+    <style>
+        /* Imorting Fonts: Wizard Theme, Cool Sans, Cute Script, and 80s Typewriter */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@800&family=Pacifico&family=Courier+Prime&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: sans-serif;
+        }
+
+        /* --- PAGE 1: WIZARDING WORLD --- */
+        #page1 {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('wizard-bg.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        #page1 h1 {
+            font-family: 'Cinzel', serif;
+            color: #ffd700; /* Gold */
+            font-size: 3em;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            padding: 0 20px;
+        }
+        .alohomora-btn {
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5em;
+            padding: 15px 40px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative; /* Needed for the dodge effect */
+        }
+        .alohomora-btn:hover {
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        /* --- PAGE 2: PINTEREST PINK --- */
+        #page2 {
+            display: none;
+            background-color: #fdf2f4; /* Soft pinkish/white */
+            min-height: 100vh;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .cool-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2em;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            max-width: 800px;
+            margin: 0 auto 10px auto;
+        }
+        .cute-subheading {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2em;
+            color: #e87ba0;
+            margin-bottom: 50px;
+        }
+        
+        /* Pinterest Style Polaroid Grid */
+        .memory-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .polaroid {
+            background: #fff;
+            padding: 15px 15px 25px 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        .polaroid:hover {
+            transform: translateY(-5px) rotate(1deg);
+        }
+        .polaroid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .polaroid p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9em;
+            color: #555;
+            margin: 15px 0;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .vid-btn {
+            background: #e87ba0;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.9em;
+            transition: background 0.3s;
+            width: 80%;
+        }
+        .vid-btn:hover {
+            background: #d16287;
+        }
+
+        .principal-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2em;
+            font-weight: 800;
+            border-radius: 30px;
+            margin-top: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- PAGE 3: 80s LETTER --- */
+        #page3 {
+            display: none;
+            background-color: #f4ebd0; /* Old parchment paper color */
+            background-image: repeating-linear-gradient(transparent, transparent 29px, #ccc 30px);
+            min-height: 100vh;
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .letter-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255,255,255,0.4);
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .typewriter-text {
+            font-family: 'Courier Prime', monospace;
+            color: #2b2b2b;
+            font-size: 1.2em;
+            line-height: 1.8;
+            white-space: pre-wrap; /* Keeps your exact paragraph breaks */
+            text-align: left;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            #page1 h1 { font-size: 2.2em; }
+            .cool-heading { font-size: 1.5em; }
+            .polaroid { width: 100%; max-width: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO FILES -->
+    <audio id="audio-wizard" loop>
+        <source src="wizard-tune.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="audio-fav-girl" loop>
+        <source src="favorite-girl.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="audio-lonely-girl" loop>
+        <source src="lonely-girl.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PAGE 1 -->
+    <div id="page1">
+        <h1>Welcome to Nikyyy's Wizarding World</h1>
+        <button class="alohomora-btn" id="magicBtn" onclick="tryAlohomora()">Alohomora</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2">
+        <h2 class="cool-heading">this one’s for that one girl who gave a fuck about me when nobody else did.</h2>
+        <div class="cute-subheading">Lets explore different shades of our Nikyyyy!</div>
+
+        <div class="memory-grid">
+            <!-- Memory 1 -->
+            <div class="polaroid">
+                <img src="pic1.jpg" alt="Memory 1">
+                <p>ik how much you love so here's to his second trophy.</p>
+                <a href="vid1.mp4" target="_blank" class="vid-btn">Viratpaglu Nikyyy</a>
+            </div>
+
+            <!-- Memory 2 -->
+            <div class="polaroid">
+                <img src="pic2.jpg" alt="Memory 2">
+                <p>man i miss the gamer you, we used to have so much fun together haha!</p>
+                <a href="vid2.mp4" target="_blank" class="vid-btn">Gamer Nikyyyy</a>
+            </div>
+
+            <!-- Memory 3 -->
+            <div class="polaroid">
+                <img src="pic3.jpg" alt="Memory 3">
+                <p>this ones my fav and im forever grateful for this side</p>
+                <a href="vid3.mp4" target="_blank" class="vid-btn">Caring Nikyyyy</a>
+            </div>
+
+            <!-- Memory 4 -->
+            <div class="polaroid">
+                <img src="pic4.jpg" alt="Memory 4">
+                <p>love this side i hope you doo a lot of fun and this side of you never dies.</p>
+                <a href="vid4.mp4" target="_blank" class="vid-btn">Mastikhor Nikyyyy</a>
+            </div>
+        </div>
+
+        <button class="principal-btn" onclick="goToLetter()">To the principal</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3">
+        <div class="letter-container">
+            <div class="typewriter-text">Idk how to start, ik things really havent been great between us, misunderstandings happened, we stopped talking and blah blah.
+
+But im really grateful for all the efforts that you have put in our bond without even knowing my real name.
+
+Sounds crazy right? Well thats how our nikyyy is. 
+Shes the besttt and the coolest principal (not more than me tho hehe)
+
+Lastly I wanna thankyou for existing.
+
+           ~your not so fav student</div>
+        </div>
+    </div>
+
+    <script>
+        // Start playing wizard tune on first interaction anywhere on screen
+        document.body.addEventListener('click', function startAudio() {
+            document.getElementById('audio-wizard').play();
+            document.body.removeEventListener('click', startAudio);
+        }, { once: true });
+
+        // The dodging button logic
+        let dodges = 0;
+        function tryAlohomora() {
+            const btn = document.getElementById('magicBtn');
+            
+            // Dodge exactly 3 times
+            if (dodges < 3) {
+                const x = (Math.random() - 0.5) * 250; // Random X move
+                const y = (Math.random() - 0.5) * 250; // Random Y move
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+                dodges++;
+            } else {
+                // On the 4th click, actually open the door
+                document.getElementById('page1').style.display = 'none';
+                document.getElementById('page2').style.display = 'block';
+                
+                // Swap audio
+                document.getElementById('audio-wizard').pause();
+                document.getElementById('audio-fav-girl').play();
+                
+                // Scroll to top safely
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Navigate to final letter page
+        function goToLetter() {
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'flex';
+            
+            // Swap audio
+            document.getElementById('audio-fav-girl').pause();
+            document.getElementById('audio-lonely-girl').play();
+            
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
